@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculator</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #222;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      font-family: Arial, sans-serif;
+    }
+
+    .calculator {
+      background: black;
+      width: 100%;
+      max-width: 375px;
+      min-height: 640px;
+      display: flex;
+      flex-direction: column;
+      border-radius: 1.5rem;
+      overflow: hidden;
+    }
+
+    .display {
+      min-height: 200px;
+      padding: 1.5rem;
+      display: flex;
+      justify-content: flex-end;
+      align-items: flex-end;
+      color: white;
+      text-align: right;
+      flex: 1;
+    }
+
+    .display .input {
+      font-size: 1.25rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .display .output {
+      font-size: 3rem;
+      font-weight: 700;
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .keys {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      padding: 20px;
+      background: #111;
+    }
+
+    .key {
+      background: #333;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      font-size: 1.5rem;
+      border-radius: 10px;
+      cursor: pointer;
+      user-select: none;
+      transition: 0.2s;
+    }
+
+    .key:active {
+      background: #555;
+    }
+
+    .key.action {
+      background: #ff9500;
+    }
+
+    .key.action:active {
+      background: #e08900;
+    }
+  </style>
+</head>
+<body>
+  <div class="calculator">
+    <div class="display">
+      <div class="content">
+        <div class="input">120 <span class="operator">x</span> 100</div>
+        <div class="output">12,000</div>
+      </div>
+    </div>
+
+    <div class="keys">
+      <div data-key="clear" class="key action">AC</div>
+      <div data-key="bracket" class="key">()</div>
+      <div data-key="/" class="key">/</div>
+      <div data-key="*" class="key">×</div>
+
+      <div data-key="7" class="key">7</div>
+      <div data-key="8" class="key">8</div>
+      <div data-key="9" class="key">9</div>
+      <div data-key="-" class="key">−</div>
+
+      <div data-key="4" class="key">4</div>
+      <div data-key="5" class="key">5</div>
+      <div data-key="6" class="key">6</div>
+      <div data-key="+" class="key">+</div>
+
+      <div data-key="1" class="key">1</div>
+      <div data-key="2" class="key">2</div>
+      <div data-key="3" class="key">3</div>
+      <div data-key="=" class="key action">=</div>
+
+      <div data-key="0" class="key" style="grid-column: span 2;">0</div>
+      <div data-key="." class="key">.</div>
+      <div data-key="<" class="key">⌫</div>
+    </div>
+  </div>
+</body>
+</html>
+<script>
+  const keys = document.querySelectorAll(".key");
+  const displayInput = document.querySelector(".display .input");
+  const displayOutput = document.querySelector(".display .output");
+
+  let input = "";
+
+  keys.forEach(key => {
+    key.addEventListener("click", () => {
+      const keyValue = key.getAttribute("data-key");
+
+      if (keyValue === "clear") {
+        input = "";
+        displayInput.textContent = "";
+        displayOutput.textContent = "0";
+      } 
+      else if (keyValue === "=") {
+        try {
+          const result = eval(input); 
+          displayOutput.textContent = result;
+        } catch {
+          displayOutput.textContent = "Error";
+        }
+      } 
+      else if (keyValue === "<") {
+        input = input.slice(0, -1);
+        displayInput.textContent = input;
+      } 
+      else {
+        input += keyValue;
+        displayInput.textContent = input;
+      }
+    });
+  });
+</script>
